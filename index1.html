@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Priya ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d88,#ff8fb1,#ffd6e7);
+overflow-x:hidden;
+color:white;
+text-align:center;
+}
+
+.hero{
+padding:30px 20px;
+}
+
+.profile{
+width:220px;
+height:220px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid white;
+box-shadow:0 0 30px rgba(255,255,255,.8);
+}
+
+h1{
+margin-top:20px;
+font-size:2.7rem;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white;}
+to{ text-shadow:0 0 30px white;}
+}
+
+.subtitle{
+font-size:1.2rem;
+margin-top:10px;
+}
+
+.message{
+max-width:700px;
+margin:25px auto;
+padding:20px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+border-radius:20px;
+line-height:1.8;
+}
+
+#countdown{
+font-size:1.5rem;
+font-weight:bold;
+margin:20px;
+}
+
+.slider{
+width:90%;
+max-width:350px;
+height:500px;
+margin:30px auto;
+overflow:hidden;
+border-radius:25px;
+box-shadow:0 0 25px rgba(255,255,255,.5);
+}
+
+.slider img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.cake-section{
+margin:50px 0;
+}
+
+.cake{
+position:relative;
+width:200px;
+height:120px;
+margin:auto;
+background:#ffb6c1;
+border-radius:20px;
+}
+
+.candle{
+position:absolute;
+width:12px;
+height:55px;
+background:white;
+top:-55px;
+left:94px;
+}
+
+.flame{
+position:absolute;
+width:20px;
+height:20px;
+background:orange;
+border-radius:50%;
+top:-18px;
+left:-4px;
+animation:flicker .5s infinite;
+}
+
+@keyframes flicker{
+50%{transform:scale(.8);}
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+margin-top:20px;
+}
+
+footer{
+padding:30px;
+font-size:1rem;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 6s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+@media(max-width:600px){
+
+.profile{
+width:180px;
+height:180px;
+}
+
+.slider{
+height:420px;
+}
+
+h1{
+font-size:2rem;
+}
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<audio id="music" loop>
+<source src="happy-birthday.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+
+<img src="photo1.jpg" class="profile">
+
+<h1>🎂 Happy Birthday Priya ❤️</h1>
+
+<div class="subtitle">
+24 June • A Wonderful Friend ✨
+</div>
+
+<button onclick="playMusic()">
+🎵 Play Birthday Song
+</button>
+
+<div id="countdown"></div>
+
+<div class="message">
+Dear Priya,
+
+Wishing you a day filled with happiness, laughter,
+success and beautiful memories.
+
+Thank you for being such an amazing friend.
+Your kindness, support and smile make every moment special.
+
+May this new year of your life bring endless joy,
+great achievements and all the happiness you deserve.
+
+✨ Happy Birthday Once Again Priya ✨
+
+— Your Friend ❤️
+</div>
+
+</section>
+
+<h2>📸 Beautiful Memories</h2>
+
+<div class="slider">
+<img src="photo1.jpg" id="slide">
+</div>
+
+<section class="cake-section">
+
+<h2>🎂 Make A Birthday Wish</h2>
+
+<div class="cake">
+<div class="candle">
+<div class="flame" id="flame"></div>
+</div>
+</div>
+
+<button onclick="blowCandle()">
+🕯️ Blow Candle
+</button>
+
+</section>
+
+<footer>
+Made With ❤️ For Priya
+</footer>
+
+<script>
+
+/* Music */
+function playMusic(){
+document.getElementById("music").play();
+}
+
+/* Birthday Countdown */
+function getNextBirthday(){
+const now=new Date();
+let year=now.getFullYear();
+
+let next=new Date(year,5,24);
+
+if(now>next){
+next=new Date(year+1,5,24);
+}
+return next;
+}
+
+const birthday=getNextBirthday();
+
+setInterval(()=>{
+const now=new Date();
+const diff=birthday-now;
+
+const days=Math.floor(diff/(1000*60*60*24));
+const hrs=Math.floor((diff/(1000*60*60))%24);
+const mins=Math.floor((diff/(1000*60))%60);
+const secs=Math.floor((diff/1000)%60);
+
+document.getElementById("countdown").innerHTML=
+`⏳ ${days} Days ${hrs} Hours ${mins} Minutes ${secs} Seconds`;
+},1000);
+
+/* Slideshow */
+const photos=[
+"photo1.jpg",
+"photo2.jpg"
+];
+
+let index=0;
+
+setInterval(()=>{
+index=(index+1)%photos.length;
+document.getElementById("slide").src=photos[index];
+},4000);
+
+/* Hearts */
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,500);
+
+/* Cake */
+function blowCandle(){
+document.getElementById("flame").style.display="none";
+alert("🎉 Happy Birthday Priya! Make a Wish ❤️");
+}
+
+/* Confetti */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const pieces=[];
+
+for(let i=0;i<250;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+2,
+c:`hsl(${Math.random()*360},100%,50%)`,
+s:Math.random()*3+1
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle=p.c;
+ctx.fill();
+
+p.y+=p.s;
+
+if(p.y>canvas.height){
+p.y=-10;
+p.x=Math.random()*canvas.width;
+}
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
